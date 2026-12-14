@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,7 +16,76 @@
 
   <div class="app">
 
-    <!-- Day 1: we build everything in here -->
+    <!-- ===== HEADER ===== -->
+    <header class="top-bar">
+      <h1 class="logo">Hallway</h1>
+      <div class="top-icons">
+        <button class="icon-btn">🔔</button>
+        <button class="icon-btn">✉️</button>
+      </div>
+    </header>
+
+    <!-- ===== STORIES ===== -->
+    <section class="stories">
+      <div class="story">
+        <div class="story-ring"><span>🤖</span></div>
+        <p>Robotics</p>
+      </div>
+      <div class="story">
+        <div class="story-ring"><span>🎨</span></div>
+        <p>Art Club</p>
+      </div>
+      <div class="story">
+        <div class="story-ring"><span>⚽</span></div>
+        <p>Soccer</p>
+      </div>
+      <div class="story">
+        <div class="story-ring"><span>🎺</span></div>
+        <p>Band</p>
+      </div>
+      <div class="story">
+        <div class="story-ring"><span>🎭</span></div>
+        <p>Drama</p>
+      </div>
+    </section>
+
+    <!-- ===== FEED (JavaScript fills this in) ===== -->
+    <main id="feed" class="feed"></main>
+
+    <!-- ===== NEW POST FORM (Day 5) ===== -->
+    <section id="new-post" class="new-post hidden">
+      <form id="post-form" class="post-form">
+        <h2>New Post</h2>
+
+        <label for="image-choice">Photo</label>
+        <select id="image-choice">
+          <option value="images/pep-rally.jpg">Pep Rally</option>
+          <option value="images/robotics.jpg">Robotics</option>
+          <option value="images/art-show.jpg">Art Show</option>
+          <option value="images/soccer.jpg">Soccer</option>
+          <option value="images/library.jpg">Library</option>
+          <option value="images/cafeteria.jpg">Cafeteria</option>
+        </select>
+        <img id="preview" class="preview" src="images/pep-rally.jpg" alt="Photo preview">
+
+        <label for="caption-input">Caption</label>
+        <textarea id="caption-input" rows="3" placeholder="Write a caption..." required></textarea>
+
+        <div class="form-buttons">
+          <button type="button" id="cancel-btn" class="btn btn-light">Cancel</button>
+          <button type="submit" class="btn">Share</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== BOTTOM NAV ===== -->
+    <nav class="bottom-nav">
+      <button class="nav-btn">🏠</button>
+      <button class="nav-btn">🔍</button>
+      <button id="add-btn" class="nav-btn">➕</button>
+      <button class="nav-btn">🎬</button>
+      <button class="nav-btn">👤</button>
+    </nav>
 
   </div>
 
@@ -23,3 +93,5 @@
   <script src="script.js"></script>
 </body>
 </html>
+
+</body></html>
