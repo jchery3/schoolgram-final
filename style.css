@@ -1,1 +1,301 @@
-/* Hallway styles — we start this on Day 2 */
+/* ===== DAY 2: COLORS (change these to your school colors!) ===== */
+:root {
+  --bg: #fafafa;         /* page background */
+  --card: #ffffff;       /* app background */
+  --text: #1a1a1a;       /* main text */
+  --muted: #8e8e8e;      /* gray text */
+  --border: #e6e6e6;     /* thin lines */
+  --accent: #ff3b5c;     /* hearts */
+  --school: #6c3ce1;     /* school color 1 */
+  --school-2: #ffb800;   /* school color 2 */
+}
+
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+button {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* ===== APP CONTAINER (phone-sized column) ===== */
+.app {
+  max-width: 470px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--card);
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  padding-bottom: 70px;
+}
+
+/* ===== HEADER ===== */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--card);
+  z-index: 10;
+}
+
+.logo {
+  font-family: "Pacifico", cursive;
+  font-weight: 400;
+  font-size: 30px;
+  color: var(--school);
+}
+
+.top-icons {
+  display: flex;
+  gap: 12px;
+}
+
+/* ===== STORIES ===== */
+.stories {
+  display: flex;
+  gap: 14px;
+  padding: 12px 16px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border);
+}
+
+.story {
+  text-align: center;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.story-ring {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  padding: 3px;
+  margin-bottom: 4px;
+  background: linear-gradient(45deg, var(--school-2), var(--accent), var(--school));
+}
+
+.story-ring span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 3px solid var(--card);
+  background: #f1ecff;
+  font-size: 28px;
+}
+
+/* ===== POST CARD ===== */
+.post {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--school);
+  color: white;
+  font-weight: bold;
+}
+
+.username {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.location {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.post-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+}
+
+.post-actions {
+  display: flex;
+  gap: 14px;
+  padding: 8px 16px 4px;
+}
+
+.likes,
+.caption,
+.time {
+  padding: 2px 16px;
+  font-size: 14px;
+}
+
+.likes {
+  font-weight: 600;
+}
+
+.time {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* ===== BOTTOM NAV ===== */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 470px;
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 0;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+}
+
+/* ===== DAY 3: LIKES ===== */
+button:hover {
+  opacity: 0.6;
+}
+
+.like-btn.liked {
+  color: var(--accent);
+  animation: pop 0.3s ease;
+}
+
+@keyframes pop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.4); }
+  100% { transform: scale(1); }
+}
+
+/* ===== DAY 4: DOUBLE-TAP HEART ===== */
+.img-wrap {
+  position: relative;
+  user-select: none;
+}
+
+.big-heart {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  font-size: 110px;
+  color: white;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+
+.big-heart.show {
+  animation: big-pop 0.8s ease;
+}
+
+@keyframes big-pop {
+  0%   { transform: translate(-50%, -50%) scale(0); }
+  30%  { transform: translate(-50%, -50%) scale(1.2); }
+  70%  { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+
+/* ===== DAY 5: NEW POST FORM ===== */
+.hidden {
+  display: none !important;
+}
+
+.new-post {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  z-index: 20;
+}
+
+.post-form {
+  background: var(--card);
+  width: 100%;
+  max-width: 400px;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.post-form h2 {
+  text-align: center;
+  font-size: 18px;
+}
+
+.post-form label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.post-form select,
+.post-form textarea {
+  font: inherit;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.preview {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.btn {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--school);
+  color: white;
+}
+
+.btn-light {
+  background: var(--border);
+  color: var(--text);
+}
